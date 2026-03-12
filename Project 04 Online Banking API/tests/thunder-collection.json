@@ -1,0 +1,57 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Online Banking API",
+  "requests": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/auth/register",
+        "body": {
+          "type": "json",
+          "raw": "{\"name\":\"Test User\",\"email\":\"test@example.com\",\"password\":\"password123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/auth/login",
+        "body": {
+          "type": "json",
+          "raw": "{\"email\":\"test@example.com\",\"password\":\"password123\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/accounts",
+        "headers": [
+          {"name": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "body": {
+          "type": "json",
+          "raw": "{\"initialBalance\":1000}"
+        }
+      }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/accounts/transfer",
+        "headers": [
+          {"name": "Authorization", "value": "Bearer {{token}}"},
+          {"name": "Idempotency-Key", "value": "{{$guid}}"}
+        ],
+        "body": {
+          "type": "json",
+          "raw": "{\"fromAccount\":\"ACC-123\",\"toAccount\":\"ACC-456\",\"amount\":100,\"description\":\"test\"}"
+        }
+      }
+    }
+  ]
+}

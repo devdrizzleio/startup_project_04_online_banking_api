@@ -1,0 +1,32 @@
+service: online-banking-api
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ${env:AWS_REGION, 'us-east-1'}
+  environment:
+    NODE_ENV: production
+    NEO4J_URI: ${env:NEO4J_URI}
+    NEO4J_USER: ${env:NEO4J_USER}
+    NEO4J_PASSWORD: ${env:NEO4J_PASSWORD}
+    JWT_SECRET: ${env:JWT_SECRET}
+  httpApi:
+    cors: true
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - logs:CreateLogGroup
+        - logs:CreateLogStream
+        - logs:PutLogEvents
+      Resource: "*"
+
+functions:
+  api:
+    handler: server.handler
+    events:
+      - httpApi: '*'
+    memorySize: 512
+    timeout: 29
+
+plugins:
+  - serverless-offline
